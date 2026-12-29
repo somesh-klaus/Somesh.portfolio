@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Somesh Devaraja — Electronics &amp; Software</title>
+  <meta name="description" content="Somesh’s portfolio of web apps, Python projects and assistive electronics, from Digital Library to Smart Cart.">
+  <meta name="theme-color" content="#052418">
+  <meta property="og:title" content="Somesh Devaraja — Electronics &amp; Software">
+  <meta property="og:description" content="A portfolio on a circuit board. Switch it on and follow the current.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {"imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }}
+  </script>
+  <script src="screens.js" defer></script>
+  <script src="board.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#glasses">skip to my work</a>
+  <canvas id="board" aria-hidden="true"></canvas>
+  <div class="lens" aria-hidden="true"></div>
+
+  <header>
+    <a class="logo" href="#top">somesh devaraja</a>
+    <nav aria-label="Main"><a href="#glasses">work</a><a href="#journey">journey</a><a href="#about">about</a><a href="#contact">say hi</a></nav>
+  </header>
+  <nav class="map" id="map" aria-label="Board map"></nav>
+
+  <main>
+    <section id="top" class="hero">
+      <div class="copy">
+        <h1>hey, i’m somesh. i build web apps and smart devices.</h1>
+        <p>electronics student in chennai. this board is my portfolio, and every part on it is something i made or learned.</p>
+        <div class="row"><button class="btn" type="button" id="power">switch it on</button><a class="link" href="#glasses">see my work</a></div>
+      </div>
+    </section>
+
+    <section id="glasses" class="left">
+      <div class="copy">
+        <h2>smart glasses</h2>
+        <p class="meta">2024, hardware and accessibility</p>
+        <p class="lead">a wearable prototype that turns nearby obstacles into audio cues.</p>
+        <p>at srm, my team and i designed and tested a pair of glasses for people with visual impairments. we combined real-time obstacle detection with audio feedback to help wearers navigate.</p>
+        <p class="try">move your pointer or finger towards the sensor and watch the lights.</p>
+        <div class="thumbs" data-gallery="smart glasses">
+          <a href="smart-glasses-1.jpg"><img src="smart-glasses-1.jpg" width="1156" height="867" loading="lazy" alt="front view of the prototype"></a>
+          <a href="smart-glasses-2.jpg"><img src="smart-glasses-2.jpg" width="1156" height="867" loading="lazy" alt="side view of the wiring and circuit board"></a>
+          <a href="smart-glasses-3.jpg"><img src="smart-glasses-3.jpg" width="1156" height="867" loading="lazy" alt="ultrasonic sensor on the frame"></a>
+        </div>
+        <p class="meta">photos of the real prototype</p>
+      </div>
+    </section>
+
+    <section id="cart" class="right">
+      <div class="copy">
+        <h2>smart cart</h2>
+        <p class="meta">2026, iot and automated billing. esp32, rfid, load cell</p>
+        <p class="lead">a shopping cart that checks each item against its expected weight.</p>
+        <p>the cart tracks products as they’re added. a load cell measures the weight in the basket so the system can flag a mismatch before checkout.</p>
+        <p class="try">fill the cart, then try to skip a scan.</p>
+        <div class="row">
+          <button class="btn" type="button" id="scan">scan an item</button>
+          <button class="btn ghost" type="button" id="sneak">skip the scan</button>
+          <button class="link" type="button" id="empty">empty the cart</button>
+        </div>
+        <p class="status" id="verdict" role="status"></p>
+        <div class="row links" data-gallery="smart cart">
+          <a class="link" href="https://github.com/somesh-klaus/smart-cart-management-system">view source</a>
+          <a class="link" href="smart-cart.jpg" data-alt="product catalog">product catalog</a>
+          <a class="link" href="cart-checkout.jpg" data-alt="weight verification">weight verification</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mood" class="left">
+      <div class="copy">
+        <h2>sentiment analyzer</h2>
+        <p class="meta">dec 2024 – jan 2025, text analysis. python, nlp</p>
+        <p class="lead">a tool that sorts feedback into positive, neutral and negative sentiment.</p>
+        <p>i broke text into tokens and removed common words before classifying sentiment in python.</p>
+        <label class="field">type some feedback, the needle reads it
+          <input id="say" type="text" maxlength="120" autocomplete="off" value="delivery was slow but i love this phone, the camera is brilliant"></label>
+        <p class="status" id="moodtext" role="status"></p>
+        <p class="meta">a small word list running in your browser, not the original python model.</p>
+        <div class="row links" data-gallery="sentiment analyzer">
+          <a class="link" href="sentiment.jpg" data-alt="sentiment breakdown">sentiment breakdown</a>
+          <a class="link" href="sentiment-home.jpg" data-alt="brand sense homepage">brand sense homepage</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="right">
+      <div class="copy">
+        <h2>digital library</h2>
+        <p class="meta">feb – apr 2025, web app. php, mysql</p>
+        <p class="lead">a searchable library with separate spaces for students and admins.</p>
+        <p>students can browse by subject, search for a book and read it online. i built a separate admin dashboard to upload pdfs, manage titles and track student accounts.</p>
+        <div class="row"><button class="btn" type="button" id="flip" aria-pressed="false">show the admin side</button></div>
+        <div class="row links" data-gallery="digital library">
+          <a class="link" href="https://github.com/somesh-klaus/Digital-Library-Management-System">view source</a>
+          <a class="link" href="library.jpg" data-alt="library homepage">library homepage</a>
+          <a class="link" href="library-admin.jpg" data-alt="admin dashboard">admin dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="left">
+      <div class="copy">
+        <h2>somesh services</h2>
+        <p class="meta">2026, av rentals. html, css, javascript</p>
+        <p class="lead">a rental and sales website for event equipment in chennai.</p>
+        <p>visitors can filter equipment, explore event packages and prepare a quote request. they review the message before sending it by email or whatsapp.</p>
+        <div class="row" data-gallery="somesh services">
+          <a class="btn" href="https://somesh-klaus.github.io/somesh-services/">visit site</a>
+          <a class="link" href="https://github.com/somesh-klaus/somesh-services">view source</a>
+          <a class="link" href="services.jpg" data-alt="equipment rental homepage">screenshot</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="right long">
+      <div class="copy">
+        <h2>my journey</h2>
+        <ol>
+          <li><h3>srm institute of science and technology</h3><p class="meta">jul 2023 – apr 2027</p><p>i’m studying electronics and communication engineering. at srm, i worked with a team on smart glasses that use sound to warn people about obstacles.</p></li>
+          <li><h3>electronics test &amp; development centre</h3><p class="meta">chennai, jun 2025, 10 days</p><p>i assisted with electronics testing and calibration. i also saw how the lab checks for electromagnetic interference and tests whether equipment can stand up to environmental stress.</p></li>
+          <li><h3>a.m. jain school</h3><p class="meta">meenambakkam, 2021 – 2023</p><p>i completed class 10 in 2021 and class 12 in 2023, then went on to study electronics at srm.</p></li>
+          <li><h3>verilog hdl fundamentals</h3><p class="meta">udemy certificate</p><p>i studied how to describe digital circuits in verilog, a hardware description language.</p></li>
+          <li><h3>python and ui/ux design</h3><p class="meta">lernx certificates</p><p>i completed two introductory courses, one in python programming and one in user interface and user experience design.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="left">
+      <div class="copy">
+        <h2>a bit about me</h2>
+        <p class="lead">i like projects where a piece of code changes something you can hear or feel.</p>
+        <p>i’m somesh devaraja, a final-year electronics and communication engineering student at srm. for our smart glasses prototype, that meant turning a sensor reading into a sound someone could use to navigate.</p>
+        <p>i also build for the web. my digital library started with a simple question. how quickly can a student find the right book?</p>
+        <p>right now i’m finishing my b.tech, exploring computer vision with python and building connected devices with sensors.</p>
+        <p class="meta">what i use: python, c, javascript, html, css, php, opencv, mediapipe, mysql, supabase, firebase, git</p>
+        <div class="row"><a class="btn" href="resume.pdf">view resume</a></div>
+      </div>
+    </section>
+
+    <section id="contact" class="right">
+      <div class="copy">
+        <h2>building something? say hi.</h2>
+        <a class="email" href="mailto:someshdevaraja@gmail.com">someshdevaraja<wbr>@gmail.com</a>
+        <div class="row links">
+          <button class="link" type="button" id="copy">copy email</button>
+          <a class="link" href="https://www.linkedin.com/in/somesh-devaraja-017875296">linkedin</a>
+          <a class="link" href="https://github.com/somesh-klaus">github</a>
+          <a class="link" href="resume.pdf">resume</a>
+        </div>
+        <form id="call">
+          <h3>or book a 30-minute call</h3>
+          <p id="zone">suggest a time and i’ll reply to confirm.</p>
+          <fieldset><legend>day</legend><div class="chips" id="days"></div></fieldset>
+          <fieldset><legend>time</legend><div class="chips" id="times"></div></fieldset>
+          <div class="pair">
+            <label class="field">your name <input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*" title="Enter your name"></label>
+            <label class="field">email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          </div>
+          <label class="field">what are you building? (optional) <textarea name="note" rows="3" maxlength="500"></textarea></label>
+          <button class="btn" type="submit">write the email</button>
+          <div class="draft" id="draft" hidden>
+            <p tabindex="-1">your email is ready. check it, then send it from your own email app.</p>
+            <pre id="draft-text"></pre>
+            <div class="row"><a class="btn" id="draft-open" href="mailto:someshdevaraja@gmail.com">open email app</a><button class="link" type="button" id="draft-copy">copy the message</button></div>
+          </div>
+        </form>
+        <p class="meta end">made in chennai, 2026. <a class="link" href="#top">back to the start</a></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar"><p id="viewer-title"></p><button class="link" type="button" data-close>close</button></div>
+    <img alt="">
+    <div class="viewer-bar"><button class="link" type="button" data-step="-1">previous</button><span id="viewer-count" aria-live="polite"></span><button class="link" type="button" data-step="1">next</button></div>
+  </dialog>
+</body>
+</html>
